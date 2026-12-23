@@ -141,7 +141,7 @@ aside #name,aside .sizes,aside #msg,aside .note{grid-column:2/-1}
 <body>
 <div class="hero"><div class="hero-in">
 <div class="char c1" role="img" aria-label="Bee ff"></div>
-<div><h1><bdi>gg skin mouse bee ff</bdi></h1><p>اختار ماوس جاهز أو اصنع بتاعك، ونزّله على الكمبيوتر</p><button type="button" class="btn main" id="start">اختار الماوس</button></div>
+<div><h1><bdi>gg skin mouse bee ff</bdi></h1><p>اختار ماوس جاهز أو اصنع بتاعك، ونزّله صورة PNG</p><button type="button" class="btn main" id="start">اختار الماوس</button></div>
 <div class="char c2" role="img" aria-label="Bee ff بيلعب"></div></div></div>
 <div class="wrap">
 
@@ -188,22 +188,10 @@ aside #name,aside .sizes,aside #msg,aside .note{grid-column:2/-1}
   <b id="name"></b>
   <div class="stage"><canvas id="prev" width="288" height="288" aria-label="معاينة الماوس"></canvas></div>
   <div class="sizes" role="group" aria-label="الحجم"><button type="button" data-s="32">صغير</button><button type="button" data-s="48" class="on">وسط</button><button type="button" data-s="64">كبير</button><button type="button" data-s="96">ضخم</button></div>
-  <button class="btn main" id="dl">نزّل للكمبيوتر</button>
-  <button class="btn" id="dlpng">صورة PNG</button>
+  <button class="btn main" id="dlpng">صورة PNG</button>
   <p id="msg" role="status" hidden></p>
-  <small class="note">التركيب على كمبيوتر ويندوز</small>
 </aside>
 </div>
-
-<section class="box">
-<h2 style="margin-top:0">تغيّر ماوس الويندوز إزاي؟</h2>
-<ol>
-<li>اختار الماوس والحجم ودوس «نزّل للكمبيوتر».</li>
-<li>كليك يمين على الملف المضغوط ← Extract All.</li>
-<li>افتح <bdi dir="ltr">install.bat</bdi>. لو ويندوز حذّرك: More info ثم Run anyway.</li>
-<li>عشان ترجّع الماوس العادي افتح <bdi dir="ltr">restore.bat</bdi>.</li>
-</ol>
-</section>
 
 <footer><p>© <bdi>gg skin mouse bee ff</bdi> · صنع Bee ff</p>
 <a href="https://youtube.com/@b_e_e_f_f" target="_blank" rel="noopener">YouTube</a><a href="https://tiktok.com/@b_e_e_f_f" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/b_e_e_f_f" target="_blank" rel="noopener">Instagram</a>
@@ -428,9 +416,6 @@ function scripts(size,hand,file){
   return[install,restore].map(a=>new TextEncoder().encode(a.join('\r\n')+'\r\n'));
 }
 function save(blob,name){const u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-$('#dl').onclick=()=>{const f='bee_mouse_'+Date.now().toString(36)+'.cur',[i,r]=scripts(size,true,f);
-  save(zip([[f,makeCur(size)],['install.bat',i],['restore.bat',r]]),'gg skin mouse bee ff.zip');
-  $('#msg').textContent='بدأ التنزيل. فك الضغط وافتح install.bat';$('#msg').hidden=false};
 $('#dlpng').onclick=()=>render(size).toBlob(b=>save(b,'gg skin mouse bee ff.png'));
 
 [['سهم أسود','#1c1f26','#ffffff'],['سهم أسود بإطار','#14161b','#2fd4ff'],['سهم رمادي','#8a94a3','#ffffff']].forEach(([n,f,sc])=>{
