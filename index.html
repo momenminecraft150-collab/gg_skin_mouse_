@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>gg skin mouse bee ff</title>
+<title>gg skin mouse</title>
 <link id="fav" rel="icon">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -136,13 +136,62 @@ aside .stage{grid-column:1;grid-row:1/span 3;width:5rem;height:5rem;margin:0;ove
 aside #name,aside .sizes,aside #msg,aside .note{grid-column:2/-1}
 .note{display:block;font-size:.75rem;color:var(--mute)}
 }
+
+/* ===== حركات ===== */
+.char{animation:float 6s ease-in-out infinite}.c2{animation-duration:7s}
+.hero-in>div:not(.char){animation:rise .8s 1.2s both}
+.item{animation:rise .45s backwards}
+.item:nth-child(n+4){animation-delay:.08s}.item:nth-child(n+7){animation-delay:.16s}.item:nth-child(n+10){animation-delay:.24s}
+.item.on i{animation:bob 1.6s ease-in-out infinite}
+#prev{animation:bob 3s ease-in-out infinite}
+.hero .btn{animation:ring 2.4s ease-out infinite}
+main:not([hidden]){animation:rise .4s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* ===== حركات 100% (مستوحاة من المتجر الأساسي) ===== */
+.char{animation:bigfloat 6s ease-in-out infinite,inR .9s 1.2s backwards}
+.c2{animation:bigfloat 7s ease-in-out infinite,inL .9s 1.2s backwards}
+@keyframes bigfloat{50%{transform:translateY(-32px) rotate(3deg)}}
+@keyframes inR{from{opacity:0;translate:200px 0;scale:.5;rotate:12deg}}
+@keyframes inL{from{opacity:0;translate:-200px 0;scale:.5;rotate:-12deg}}
+.hero h1{animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 14px var(--a),0 0 34px var(--a)}}
+.hero .btn{animation:cta 1.8s ease-in-out infinite}
+@keyframes cta{0%,100%{box-shadow:0 0 0 0 rgba(var(--ar),.75)}50%{box-shadow:0 0 32px rgba(var(--ar),.95),0 0 0 .8rem transparent}}
+.hero::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 30% 40%,rgba(var(--ar),.2),transparent 40%),radial-gradient(circle at 70% 60%,rgba(var(--ar),.14),transparent 40%);animation:aur 16s ease-in-out infinite alternate;pointer-events:none}
+@keyframes aur{to{transform:translate(6%,4%) rotate(8deg) scale(1.15)}}
+.item{transform-style:preserve-3d}
+.item:hover{transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);background-image:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(var(--ar),.28),transparent 65%)}
+.spark,.rip{position:fixed;pointer-events:none;z-index:50;border-radius:50%}
+.spark{width:7px;height:7px;background:var(--sp);box-shadow:0 0 10px 2px var(--sp)}
+.rip{width:14px;height:14px;border:2px solid var(--a)}
+@media(prefers-reduced-motion:reduce){.hero::before,.embers,.hexf{display:none}*,.char{animation:none!important}}
+
+/* ===== الحركة ورا الصفحة كلها ===== */
+.hero,.hero::before{background:none}
+.hero{overflow:visible}
+.hero::before{display:none}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(var(--ar),.2),transparent 40%),radial-gradient(circle at 70% 70%,rgba(var(--ar),.16),transparent 40%);animation:aur 16s ease-in-out infinite alternate}
+.embers,.hexf{position:fixed;z-index:-1}
+.embers i{animation-name:emberfull}.hexf i{animation-name:hexfull}
+@keyframes emberfull{10%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translate(var(--dx),-105vh)}}
+@keyframes hexfull{12%{opacity:.3}85%{opacity:.18}100%{opacity:0;transform:translateY(-115vh) rotate(var(--r))}}
+.tabs button,.chip,.item,aside,.box,.sizes,.stage{background-color:transparent}
+.tabs button.on{background:rgba(var(--ar),.14)}
+.chip.on,.sizes button.on{background-color:var(--a)}
+aside,.stage{background:transparent}
+#grid .item i,#shapes .item i{background-color:rgba(126,160,190,.18)}
+footer{background:none}
+@media(max-width:760px){aside{background:rgba(5,12,19,.55)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
 </head>
 <body>
 <div class="hero"><div class="hero-in">
-<div class="char c1" role="img" aria-label="Bee ff"></div>
-<div><h1><bdi>gg skin mouse bee ff</bdi></h1><p>اختار ماوس جاهز أو اصنع بتاعك، ونزّله صورة PNG</p><button type="button" class="btn main" id="start">اختار الماوس</button></div>
-<div class="char c2" role="img" aria-label="Bee ff بيلعب"></div></div></div>
+<div class="char c1" role="img" aria-label="شخصية"></div>
+<div><h1><bdi>gg skin mouse</bdi></h1><p>اختار ماوس جاهز أو اصنع بتاعك، ونزّله صورة PNG</p><button type="button" class="btn main" id="start">اختار الماوس</button></div>
+<div class="char c2" role="img" aria-label="شخصية بتلعب"></div></div></div>
 <div class="wrap">
 
 <nav class="tabs"><button data-tab="ready" class="on">ماوسات جاهزة<small>اختار ونزّل على طول</small></button><button data-tab="custom">تخصيص<small>شكلك ولونك ورسمتك وصورتك</small></button></nav>
@@ -179,6 +228,7 @@ aside #name,aside .sizes,aside #msg,aside .note{grid-column:2/-1}
   <div class="chips">
     <label class="btn">ارفع صورة<input type="file" id="up" accept="image/*" hidden></label>
     <label class="f"><input type="checkbox" id="rm" checked> شيل الخلفية</label>
+    <label class="f"><input type="checkbox" id="edge" checked> إطار حوالين الصورة</label>
     <label class="f">قوة الشيل <input type="range" id="tol" min="5" max="150" value="40"></label>
   </div>
 </main>
@@ -188,12 +238,12 @@ aside #name,aside .sizes,aside #msg,aside .note{grid-column:2/-1}
   <b id="name"></b>
   <div class="stage"><canvas id="prev" width="288" height="288" aria-label="معاينة الماوس"></canvas></div>
   <div class="sizes" role="group" aria-label="الحجم"><button type="button" data-s="32">صغير</button><button type="button" data-s="48" class="on">وسط</button><button type="button" data-s="64">كبير</button><button type="button" data-s="96">ضخم</button></div>
-  <button class="btn main" id="dl">صورة PNG</button>
+  <button class="btn main" id="dl">تحميل </button>
   <p id="msg" role="status" hidden></p>
 </aside>
 </div>
 
-<footer><p>© <bdi>gg skin mouse bee ff</bdi> · صنع Bee Store</p>
+<footer><p>© <bdi>gg skin mouse</bdi> · صنع Bee Store</p>
 <a href="https://youtube.com/@b_e_e_f_f" target="_blank" rel="noopener">YouTube</a><a href="https://tiktok.com/@b_e_e_f_f" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/b_e_e_f_f" target="_blank" rel="noopener">Instagram</a>
 <p style="margin-top:1rem"><a class="btn" href="https://momenminecraft150-collab.github.io/BEE-STORE-Bee-ff/">ارجع للموقع الأساسي</a></p></footer>
 </div>
@@ -356,24 +406,59 @@ board();
 let upImg=null;
 function removeBg(c,tol){
   const x=c.getContext('2d'),W=c.width,H=c.height,id=x.getImageData(0,0,W,H),d=id.data;
-  const corners=[0,W-1,(H-1)*W,H*W-1].map(p=>[d[p*4],d[p*4+1],d[p*4+2]]);
-  const seen=new Uint8Array(W*H),st=[];
-  for(let i=0;i<W;i++)st.push(i,(H-1)*W+i);for(let i=0;i<H;i++)st.push(i*W,i*W+W-1);
-  while(st.length){const p=st.pop();if(seen[p])continue;seen[p]=1;const o=p*4;
-    if(d[o+3]>20&&!corners.some(k=>Math.hypot(d[o]-k[0],d[o+1]-k[1],d[o+2]-k[2])<=tol))continue;
-    d[o+3]=0;const px=p%W;if(px>0)st.push(p-1);if(px<W-1)st.push(p+1);if(p>=W)st.push(p-W);if(p<W*(H-1))st.push(p+W)}
+  const edge=[];for(let i=0;i<W;i++)edge.push(i,(H-1)*W+i);for(let i=1;i<H-1;i++)edge.push(i*W,i*W+W-1);
+  // already transparent around the edges: nothing to remove
+  if(edge.filter(p=>d[p*4+3]<20).length>edge.length*.2)return;
+  // background colours = the most common colours along the border
+  const bins=new Map;for(const p of edge){const o=p*4,k=(d[o]>>4)+','+(d[o+1]>>4)+','+(d[o+2]>>4),v=bins.get(k)||[0,0,0,0];v[0]++;v[1]+=d[o];v[2]+=d[o+1];v[3]+=d[o+2];bins.set(k,v)}
+  const bg=[...bins.values()].sort((p,q)=>q[0]-p[0]).slice(0,4).filter(v=>v[0]>edge.length*.04).map(v=>[v[1]/v[0],v[2]/v[0],v[3]/v[0]]);
+  const dist=o=>Math.min(...bg.map(k=>Math.hypot(d[o]-k[0],d[o+1]-k[1],d[o+2]-k[2])));
+  const seen=new Uint8Array(W*H),gone=new Uint8Array(W*H),st=edge.slice();
+  while(st.length){const p=st.pop();if(seen[p])continue;seen[p]=1;
+    if(d[p*4+3]>20&&dist(p*4)>tol)continue;
+    gone[p]=1;const px=p%W;if(px>0)st.push(p-1);if(px<W-1)st.push(p+1);if(p>=W)st.push(p-W);if(p<W*(H-1))st.push(p+W)}
+  for(let p=0;p<W*H;p++){const o=p*4;
+    if(gone[p]){d[o+3]=0;continue}
+    // soften the pixels on the cut edge
+    if((p%W&&gone[p-1])||(p%W<W-1&&gone[p+1])||gone[p-W]||gone[p+W])d[o+3]*=Math.max(.35,Math.min(1,(dist(o)-tol)/tol))}
   x.putImageData(id,0,0);
 }
+// drop small leftover specks, keeping the main pieces
+function despeckle(c){
+  const x=c.getContext('2d'),W=c.width,H=c.height,id=x.getImageData(0,0,W,H),d=id.data,seen=new Uint8Array(W*H),parts=[];
+  for(let s=0;s<W*H;s++){if(seen[s]||d[s*4+3]<=20)continue;const part=[],st=[s];seen[s]=1;
+    while(st.length){const p=st.pop(),px=p%W;part.push(p);
+      for(const q of[px>0?p-1:-1,px<W-1?p+1:-1,p-W,p+W])if(q>=0&&q<W*H&&!seen[q]&&d[q*4+3]>20){seen[q]=1;st.push(q)}}
+    parts.push(part)}
+  const big=parts.reduce((m,p)=>Math.max(m,p.length),0);
+  for(const p of parts)if(p.length<big*.03)for(const i of p)d[i*4+3]=0;
+  x.putImageData(id,0,0);
+}
+// white + dark border so the picture stays clear at cursor size
+function outline(c){
+  const W=c.width,H=c.height,r=Math.max(2,Math.round(Math.max(W,H)/40)),pad=r*2;
+  const o=el('canvas',{width:W+pad*2,height:H+pad*2}),x=o.getContext('2d');
+  const ring=(color,rad)=>{const s=el('canvas',{width:W,height:H}),y=s.getContext('2d');y.drawImage(c,0,0);y.globalCompositeOperation='source-in';y.fillStyle=color;y.fillRect(0,0,W,H);
+    for(let i=0;i<32;i++){const a=i*Math.PI/16;x.drawImage(s,pad+Math.cos(a)*rad,pad+Math.sin(a)*rad)}};
+  ring('#141414',r*2);ring('#ffffff',r);x.drawImage(c,pad,pad);
+  return o;
+}
 function processUp(){
-  if(!upImg)return;const c=toCanvas(upImg);if($('#rm').checked)removeBg(c,+$('#tol').value);
-  const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let l=c.width,t=c.height,r=-1,b=-1,best=1e9,tx=0,ty=0;
-  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>60){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);if(x+y<best){best=x+y;tx=x;ty=y}}
-  if(r<0){alert('الصورة كلها اتشالت، قلّل قوة الشيل.');return}
-  const o=el('canvas',{width:r-l+1,height:b-t+1});o.getContext('2d').drawImage(c,l,t,o.width,o.height,0,0,o.width,o.height);
-  use(o,[(tx-l)/o.width,(ty-t)/o.height],'صورتي');
+  if(!upImg)return;
+  const k=Math.min(1,512/Math.max(upImg.width,upImg.height));
+  const c=el('canvas',{width:Math.max(1,upImg.width*k|0),height:Math.max(1,upImg.height*k|0)}),cx=c.getContext('2d');
+  cx.imageSmoothingQuality='high';cx.drawImage(upImg,0,0,c.width,c.height);
+  if($('#rm').checked){removeBg(c,+$('#tol').value);despeckle(c)}
+  const[cut]=trim(c,[0,0]);
+  if(!cut.getContext('2d').getImageData(0,0,cut.width,cut.height).data.some((v,i)=>i%4===3&&v>60)){alert('الصورة كلها اتشالت، قلّل قوة الشيل.');return}
+  const o=$('#edge').checked?outline(cut):cut;
+  // click point: the opaque pixel nearest the top-left corner
+  const d=o.getContext('2d').getImageData(0,0,o.width,o.height).data;let best=1e9,tx=0,ty=0;
+  for(let y=0;y<o.height;y++)for(let x=0;x<o.width;x++)if(d[(y*o.width+x)*4+3]>60&&x+y<best){best=x+y;tx=x;ty=y}
+  use(o,[tx/o.width,ty/o.height],'صورتي');
 }
 $('#up').onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);try{upImg=await load(u);processUp()}catch{alert('مقدرتش أفتح الصورة دي.')}URL.revokeObjectURL(u);e.target.value=''};
-$('#rm').onchange=$('#tol').onchange=processUp;
+$('#rm').onchange=$('#tol').onchange=$('#edge').onchange=processUp;
 
 // ---------- panel ----------
 $$('.sizes button').forEach(b=>b.onclick=()=>{size=+b.dataset.s;mark('.sizes button',b);apply()});
@@ -409,14 +494,14 @@ function scripts(size,hand,file){
   const refresh=n=>`powershell -NoProfile -Command "$s='[DllImport(\\"user32.dll\\")] public static extern bool SystemParametersInfo(uint a, uint b, System.IntPtr c, uint d);'; $t=Add-Type -MemberDefinition $s -Name W -Namespace Bee -PassThru; $null=$t::SystemParametersInfo(0x2029,0,[IntPtr]${n},1); $null=$t::SystemParametersInfo(0x57,0,[IntPtr]::Zero,3)"`;
   const set=(k,p)=>`reg add ${K} /v ${k} /t REG_EXPAND_SZ /d "${p}" /f >nul`;
   const dst='%LOCALAPPDATA%\\BeeMouse';
-  const install=['@echo off','rem gg skin mouse bee ff',`if not exist "%~dp0${file}" (echo Extract the zip file first. & pause & exit /b 1)`,`if not exist "${dst}" mkdir "${dst}"`,`copy /y "%~dp0${file}" "${dst}\\${file}" >nul`,
+  const install=['@echo off','rem gg skin mouse',`if not exist "%~dp0${file}" (echo Extract the zip file first. & pause & exit /b 1)`,`if not exist "${dst}" mkdir "${dst}"`,`copy /y "%~dp0${file}" "${dst}\\${file}" >nul`,
     set('Arrow','%%LOCALAPPDATA%%\\BeeMouse\\'+file),...(hand?[set('Hand','%%LOCALAPPDATA%%\\BeeMouse\\'+file)]:[]),
-    `reg add ${K} /v CursorBaseSize /t REG_DWORD /d ${size} /f >nul`,refresh(size),'echo Done - gg skin mouse bee ff','pause'];
+    `reg add ${K} /v CursorBaseSize /t REG_DWORD /d ${size} /f >nul`,refresh(size),'echo Done - gg skin mouse','pause'];
   const restore=['@echo off',set('Arrow','%%SystemRoot%%\\cursors\\aero_arrow.cur'),set('Hand','%%SystemRoot%%\\cursors\\aero_link.cur'),`reg add ${K} /v CursorBaseSize /t REG_DWORD /d 32 /f >nul`,refresh(32),'echo Restored','pause'];
   return[install,restore].map(a=>new TextEncoder().encode(a.join('\r\n')+'\r\n'));
 }
 function save(blob,name){const u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
-$('#dlpng').onclick=()=>render(size).toBlob(b=>save(b,'gg skin mouse bee ff.png'));
+$('#dl').onclick=()=>render(size).toBlob(b=>save(b,'gg skin mouse.png'));
 
 [['سهم أسود','#1c1f26','#ffffff'],['سهم أسود بإطار','#14161b','#2fd4ff'],['سهم رمادي','#8a94a3','#ffffff']].forEach(([n,f,sc])=>{
   const it=A.items.find(i=>i.n===n);if(it){const[c,h]=trim(draw('سهم','سادة',f,sc,sc),[14/64*.94+.03,5/64*.94+.03]);it.src=c.toDataURL();it.h=h}
@@ -425,6 +510,25 @@ grid();choose(A.items[0]).then(grid);
 
 $('#start').onclick=()=>$('.tabs').scrollIntoView({behavior:'smooth',block:'start'});
 $('.tabs').style.scrollMarginTop='.5rem';
+</script>
+<script>
+// ---------- حركات ----------
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const hero=document.querySelector('.hero'),R=(a,b)=>a+Math.random()*(b-a);
+  for(const[cls,n]of[['embers',40],['hexf',18]]){const box=document.createElement('div');box.className=cls;box.setAttribute('aria-hidden','true');
+    for(let k=0;k<n;k++){const i=document.createElement('i'),w=cls==='hexf'?R(14,42):R(3,7);
+      i.style.cssText=`left:${R(0,100)}%;width:${w}px;${cls==='hexf'?'':`height:${w}px;`}animation-duration:${R(5,11)}s;animation-delay:${-R(0,11)}s;--dx:${R(-80,80)}px;--r:${R(-180,180)}deg`;box.append(i)}
+    document.body.prepend(box)}
+  const fly=(cls,x,y,frames,ms)=>{const p=document.createElement('span');p.className=cls;p.style.left=x+'px';p.style.top=y+'px';document.body.append(p);p.animate(frames,{duration:ms,easing:'ease-out'}).onfinish=()=>p.remove()};
+  let last=0;
+  addEventListener('pointermove',e=>{
+    const it=e.target.closest&&e.target.closest('.item');
+    if(it){const r=it.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      for(const[k,v]of[['--mx',x*100+'%'],['--my',y*100+'%'],['--rx',(.5-y)*14+'deg'],['--ry',(x-.5)*14+'deg']])it.style.setProperty(k,v)}
+    if(e.pointerType==='mouse'&&e.timeStamp-last>40){last=e.timeStamp;fly('spark',e.clientX,e.clientY,[{opacity:1},{opacity:0,transform:`translate(${R(-24,24)}px,${R(6,34)}px) scale(.1)`}],600)}
+  },{passive:true});
+  addEventListener('pointerdown',e=>fly('rip',e.clientX-7,e.clientY-7,[{opacity:1},{opacity:0,transform:'scale(5)'}],500),{passive:true});
+}
 </script>
 </body>
 </html>
