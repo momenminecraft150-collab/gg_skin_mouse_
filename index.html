@@ -256,7 +256,7 @@ const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), el=(t,
 const mark=(sel,b)=>{$$(sel).forEach(e=>e.classList.remove('on'));b&&b.classList.add('on')};
 $('#fav').href=A.avatars[0];
 // ---------- state ----------
-let mine=null, size=48, art=null, hot=[0,0], label='', seq=0;
+let hand=null, baseHand=null, mine=null, size=48, art=null, hot=[0,0], label='', seq=0;
 const load=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
 function toCanvas(img){const k=Math.min(1,256/Math.max(img.width,img.height));const c=el('canvas',{width:Math.max(1,img.width*k|0),height:Math.max(1,img.height*k|0)});c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}
 function render(size){
@@ -271,7 +271,8 @@ function render(size){
 function apply(){
   if(!art)return;
   const c=render(size), v=`url(${c.toDataURL()}) ${c.hot[0]} ${c.hot[1]}`;
-  $('#cur').textContent=`*{cursor:${v},auto!important}#pix{cursor:crosshair!important}`;
+  const q=hand?handDo(()=>render(size)):c, w2=`url(${q.toDataURL()}) ${q.hot[0]} ${q.hot[1]}`;
+  $('#cur').textContent=`*{cursor:${v},auto!important}button,a,label,.btn,*:active{cursor:${w2},pointer!important}#pix{cursor:crosshair!important}`;
   // preview: the chosen size, centred (canvas is 2x for sharpness)
   const p=$('#prev').getContext('2d');p.clearRect(0,0,288,288);p.imageSmoothingQuality='high';
   const k=size*2/Math.max(art.width,art.height),w=art.width*k,hh=art.height*k;
@@ -286,7 +287,7 @@ function trim(c,h){
   const cl=v=>Math.max(0,Math.min(.99,v));
   return[o,[cl((h[0]*c.width-l)/o.width),cl((h[1]*c.height-t)/o.height)]];
 }
-function use(canvas,h,name){++seq;[art,hot]=trim(canvas,h);label=name;if(!$('#custom').hidden)mine=[art,hot,label];$('#msg').hidden=true;apply()}
+function use(canvas,h,name){++seq;hand=baseHand;[art,hot]=trim(canvas,h);label=name;if(!$('#custom').hidden)mine=[art,hot,label];$('#msg').hidden=true;apply()}
 
 // ---------- colors ----------
 const COLORS=[['أزرق فاتح','#7ee8ff','#1fb6e6'],['أبيض','#ffffff','#1b2a33'],['أسود','#000000','#ffffff'],['برتقالي','#ff8a1f','#5a2a00'],['أصفر','#ffd400','#6b5900'],['أحمر','#ff3b3b','#5c0000'],['أزرق في أسود','#000012','#0008ff'],['أخضر','#05130e','#2fff7b'],['موف','#9b4dff','#24004d']];
@@ -295,7 +296,7 @@ function swatches(box,pick){
 }
 
 // ---------- ready ----------
-const CATS={all:'الكل',arrow:'أسهم',click:'ضغطة',hand:'أيادي',game:'ماينكرافت',new:'تصميمات Bee'};
+const CATS={all:'الكل',arrow:'أسهم',click:'ضغطة',game:'ماينكرافت',new:'تصميمات Bee'};
 let cat='all', tint=null, picked=null;
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 // recolour a ready cursor while keeping its shading and outline
@@ -309,7 +310,9 @@ function recolor(c,hex){
 }
 async function choose(item){
   picked=item;const n=++seq;const img=await load(item.src);if(n!==seq)return;
-  let c=toCanvas(img);if(tint)c=recolor(c,tint);use(c,item.h,item.n);
+  let c=toCanvas(img);if(tint)c=recolor(c,tint);
+  const hi=item.hand&&await load(item.hand.src);if(n!==seq)return;use(c,item.h,item.n);
+  if(hi){const hc=toCanvas(hi);hand=trim(tint?recolor(hc,tint):hc,item.hand.h);apply()}
 }
 function grid(){
   $('#grid').replaceChildren(...A.items.filter(i=>cat==='all'||i.c===cat).map(i=>{
@@ -497,7 +500,7 @@ function scripts(size,hand,file){
   const set=(k,p)=>`reg add ${K} /v ${k} /t REG_EXPAND_SZ /d "${p}" /f >nul`;
   const dst='%LOCALAPPDATA%\\BeeMouse';
   const install=['@echo off','rem gg skin mouse',`if not exist "%~dp0${file}" (echo Extract the zip file first. & pause & exit /b 1)`,`if not exist "${dst}" mkdir "${dst}"`,`copy /y "%~dp0${file}" "${dst}\\${file}" >nul`,
-    set('Arrow','%%LOCALAPPDATA%%\\BeeMouse\\'+file),...(hand?[set('Hand','%%LOCALAPPDATA%%\\BeeMouse\\'+file)]:[]),
+    set('Arrow','%%LOCALAPPDATA%%\\BeeMouse\\'+file),...(hand?[`copy /y "%~dp0bee-hand.cur" "${dst}\\bee-hand.cur" >nul`,set('Hand','%%LOCALAPPDATA%%\\BeeMouse\\bee-hand.cur')]:[]),
     `reg add ${K} /v CursorBaseSize /t REG_DWORD /d ${size} /f >nul`,refresh(size),'echo Done - gg skin mouse','pause'];
   const restore=['@echo off',set('Arrow','%%SystemRoot%%\\cursors\\aero_arrow.cur'),set('Hand','%%SystemRoot%%\\cursors\\aero_link.cur'),`reg add ${K} /v CursorBaseSize /t REG_DWORD /d 32 /f >nul`,refresh(32),'echo Restored','pause'];
   return[install,restore].map(a=>new TextEncoder().encode(a.join('\r\n')+'\r\n'));
@@ -507,13 +510,59 @@ $('#png').onclick=()=>render(size).toBlob(b=>save(b,'gg skin mouse.png'));
 $('#dl').onclick=()=>{
   if(!art)return;
   const file='bee.cur',[install,restore]=scripts(size,true,file);
-  save(zip([[file,makeCur(size)],['install.bat',install],['restore.bat',restore]]),'gg skin mouse.zip');
+  save(zip([[file,makeCur(size)],['bee-hand.cur',handDo(()=>makeCur(size))],['install.bat',install],['restore.bat',restore]]),'gg skin mouse.zip');
 };
 
 [['سهم أسود','#1c1f26','#ffffff'],['سهم أسود بإطار','#14161b','#2fd4ff'],['سهم رمادي','#8a94a3','#ffffff']].forEach(([n,f,sc])=>{
   const it=A.items.find(i=>i.n===n);if(it){const[c,h]=trim(draw('سهم','سادة',f,sc,sc),[14/64*.94+.03,5/64*.94+.03]);it.src=c.toDataURL();it.h=h}
 });
-grid();choose(A.items[0]).then(grid);
+
+// ---------- ماوس واحد = سهم + إيد الكليك ----------
+function handDo(f){const a=art,h=hot;if(hand)[art,hot]=hand;const r=f();art=a;hot=h;return r}
+// رسمة الإيد وأنت ضاغط على المعاينة
+const showPrev=c=>{const p=$('#prev').getContext('2d');p.clearRect(0,0,288,288);const k=size*2/Math.max(c.width,c.height);p.drawImage(c,(288-c.width*k)/2,(288-c.height*k)/2,c.width*k,c.height*k)};
+$('#prev').onpointerdown=()=>hand&&showPrev(hand[0]);
+$('#prev').onpointerup=$('#prev').onpointerleave=()=>art&&showPrev(art);
+function mainColor(c){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let R=0,G=0,B=0,n=0,dk=0,all=0;
+  for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;all++;const l=(d[i]+d[i+1]+d[i+2])/3;if(l<60)dk++;else if(l<225){R+=d[i];G+=d[i+1];B+=d[i+2];n++}}
+  return n>all*.25?[R/n,G/n,B/n]:dk>all/2?[20,20,24]:[255,255,255]}
+function tintHand(c,col){const o=el('canvas',{width:c.width,height:c.height}),x=o.getContext('2d');x.drawImage(c,0,0);
+  const id=x.getImageData(0,0,o.width,o.height),d=id.data,dark=col[0]+col[1]+col[2]<180;
+  for(let i=0;i<d.length;i+=4){const l=(d[i]+d[i+1]+d[i+2])/765;for(let k=0;k<3;k++)d[i+k]=col[k]*l+(dark?255*(1-l):0)}
+  x.putImageData(id,0,0);return o}
+// أشكال جديدة (viewBox 64)
+function art64(f){const c=el('canvas',{width:256,height:256}),x=c.getContext('2d');x.scale(4,4);x.lineJoin=x.lineCap='round';f(x);return c}
+function shp(x,d,fill,line,w){const p=new Path2D(d);if(line){x.strokeStyle=line;x.lineWidth=w;x.stroke(p)}if(fill){x.fillStyle=fill;x.fill(p)}}
+const KITE='M8 8L56 28L34 34L28 56Z', ARW='M8 6L52 36L36 38L46 56L37 60L28 42L16 52Z';
+const lava=x=>{const g=x.createLinearGradient(8,8,44,56);g.addColorStop(0,'#ffd21f');g.addColorStop(.4,'#e32400');g.addColorStop(1,'#4a0500');return g};
+const NEW=[
+ ['سهم أحمر مجسم',x=>{shp(x,KITE,'#ee1c25','#17171a',5);shp(x,'M8 8L34 34L28 56Z','#c4151d')}],
+ ['سهم أزرق معدني',x=>{const s=el('canvas',{width:32,height:32}),y=s.getContext('2d');y.scale(.5,.5);shp(y,ARW,null,'#08080a',9);shp(y,ARW,'#3c404a','#d5d9e0',4);shp(y,'M12 14L44 34L36 33Z','#0a62ff');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,64,64)}],
+ ['سهم مفرغ',x=>shp(x,ARW,'#fff','#000',5)],
+ ['سهم طيار أسود',x=>shp(x,KITE,'#111','#111',5)],
+ ['سهم طيار أبيض',x=>shp(x,KITE,'#fff','#333',4)],
+ ['ضغطة دواير',x=>{shp(x,'M18 18L58 34L40 40L34 58Z','#454545','#454545',4);for(const r of[8,14]){x.beginPath();x.arc(18,18,r,1.7,6);x.strokeStyle='#38bdf8';x.lineWidth=3;x.stroke()}}],
+ ['ضغطة تحميل',x=>{shp(x,'M18 18L58 34L40 40L34 58Z','#454545','#454545',4);x.fillStyle='#38bdf8';for(let i=0;i<8;i++){const a=1.7+i*.6;x.beginPath();x.arc(18+13*Math.cos(a),18+13*Math.sin(a),3.2-i*.3,0,7);x.fill()}}],
+ ['سهم حمم',x=>{shp(x,ARW,lava(x),'#140300',5);shp(x,'M14 14Q28 30 24 40M22 20Q36 30 42 34',null,'#ffb000',2)}],
+];
+const NH={'ضغطة دواير':[18/64,18/64],'ضغطة تحميل':[18/64,18/64]};
+(async()=>{
+  const hands=A.items.filter(i=>i.c==='hand'), list=A.items.filter(i=>i.c!=='hand');
+  const imgs=await Promise.all(hands.map(async h=>({h:h.h,c:toCanvas(await load(h.src))})));
+  // الترتيب: كرتون، بيكسل بظل، قفاز، بيكسل صغيرة، بيكسل
+  const glove=imgs[2], PAIR={'سهم بيكسل أبيض':1,'سهم بيكسل أحمر':4,'سهم بني':3,'سهم أزرق فاتح':3,'ضغطة خطوط':0};
+  for(const[n,f]of NEW){const[c,h]=trim(art64(f),NH[n]||[.12,.11]);list.push({c:n.startsWith('ضغطة')?'click':'arrow',n,src:c.toDataURL(),h})}
+  const[xc,xh]=trim(art64(x=>{const d='M14 14L25 25M50 14L39 25M14 50L25 39M50 50L39 39';shp(x,d,null,'#111',10);shp(x,d,null,'#fff',6)}),[.5,.5]);
+  list.push({c:'new',n:'علامة التصويب X',src:xc.toDataURL(),h:xh});
+  for(const it of list){
+    const c=toCanvas(await load(it.src)), p=PAIR[it.n], src=imgs[p===undefined?2:p]||glove;
+    let hc=p===0||p===1?src.c:tintHand(src.c,mainColor(c));
+    if(it.n==='سهم حمم'){hc=tintHand(glove.c,[255,255,255]);const y=hc.getContext('2d');y.globalCompositeOperation='multiply';const g=y.createLinearGradient(0,0,hc.width,hc.height);g.addColorStop(0,'#ffd21f');g.addColorStop(.45,'#e32400');g.addColorStop(1,'#5a0800');y.fillStyle=g;y.fillRect(0,0,hc.width,hc.height);y.globalCompositeOperation='destination-in';y.drawImage(glove.c,0,0)}
+    it.hand={src:hc.toDataURL(),h:src.h};
+  }
+  A.items=list;baseHand=trim(glove.c,glove.h);grid();await choose(list[0]);grid();
+})();
+
 
 $('#start').onclick=()=>$('.tabs').scrollIntoView({behavior:'smooth',block:'start'});
 $('.tabs').style.scrollMarginTop='.5rem';
